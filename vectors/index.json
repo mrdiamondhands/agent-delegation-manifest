@@ -1,0 +1,64 @@
+{
+  "description": "Agent delegation manifest v1 vectors. PASS files validate and their manifest_sha256 matches. FAIL files must be rejected.",
+  "cases": [
+    {
+      "file": "valid/direct-human-delegation.json",
+      "expect": "PASS",
+      "manifest_sha256": "7270545c0bca3466c2e1f33cd6fcbbf1cc6899395f6790bafcbf1f3e39427aa6"
+    },
+    {
+      "file": "valid/vendor-and-agent-chain.json",
+      "expect": "PASS",
+      "manifest_sha256": "16aaee5fce64dc7ee27c6d45179e3d2ace0a7c4fce273c606a9eb109cf0d93a6"
+    },
+    {
+      "file": "valid/unicode-no-expiry.json",
+      "expect": "PASS",
+      "manifest_sha256": "12687b1e44c5602e38c6d5d3733a3993fa38608d29c9a229db1fb2a17efb728b"
+    },
+    {
+      "file": "invalid/tampered-spend-cap.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/missing-kill-switch-owner.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/no-override-owner.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/broken-delegation-chain.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/chain-ends-at-other-agent.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/unknown-top-level-field.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/non-integer-spend.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/expires-before-issued.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/approval-flag-not-boolean.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/delegation-type-mismatch.json",
+      "expect": "FAIL"
+    },
+    {
+      "file": "invalid/wrong-scope-notice.json",
+      "expect": "FAIL"
+    }
+  ]
+}

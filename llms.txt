@@ -1,0 +1,36 @@
+# agent-delegation-manifest
+
+> Open JSON schema and Python/Node validator CLIs from Hi Vibes LLC that record who delegated authority to an AI agent, its tools, scopes, and spend caps, its delegation chain, and the named human who holds kill-switch and override authority.
+
+A documented authority record for an AI agent, not legal advice or a certification.
+
+## Commands
+
+- python3 cli/delegation_manifest.py validate FILE
+- node cli/delegation-manifest.mjs validate FILE
+- python3 cli/delegation_manifest.py hash FILE
+- python3 cli/delegation_manifest.py seal FILE --out manifest.json
+- python3 cli/delegation_manifest.py verify-vectors
+- python3 tests/parity.py
+
+## Format
+
+- schema_version: 1.0
+- Schema: schemas/agent-delegation-manifest.v1.schema.json (JSON Schema Draft 2020-12)
+- manifest_sha256: SHA-256 of the canonical JSON of the manifest with manifest_sha256 omitted
+- Canonical JSON: UTF-8, keys sorted by Unicode code point, compact separators, integers only (same as sha256-compliance-receipts and human-override-log-spec)
+- Spend caps: integer minor currency units
+- Delegation chain: link 0 starts at the delegator, each link continues the previous one, last link ends at agent.agent_id
+- human_authority.kill_switch_owner: the named human who can stop the agent
+
+## Vectors
+
+- vectors/valid/: 3 files, PASS
+- vectors/invalid/: 11 files, FAIL
+
+## Publisher
+
+Hi Vibes LLC. License: MIT.
+
+- https://hivibesllc.com
+- https://humanintheloop.bot

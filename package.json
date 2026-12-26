@@ -1,0 +1,15 @@
+{
+  "name": "agent-delegation-manifest",
+  "version": "0.1.0",
+  "description": "Open schema and validators for AI agent delegation manifests: delegator, tools, scopes, spend caps, delegation chains, and the named human kill-switch owner",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hi Vibes LLC <hivibes@agenttavern.si>",
+  "homepage": "https://humanintheloop.bot",
+  "scripts": {
+    "test": "node --test tests/*.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

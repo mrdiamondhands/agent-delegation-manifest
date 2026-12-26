@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "adm_intake_0001",
+  "tenant_id": "example-tenant",
+  "issued_at": "2026-12-26T18:00:00Z",
+  "expires_at": "2027-03-26T18:00:00Z",
+  "agent": {
+    "agent_id": "agent-intake-1",
+    "agent_name": "Intake agent",
+    "operator": "Example Operator"
+  },
+  "delegator": {
+    "principal_id": "human:ops-lead",
+    "principal_type": "human",
+    "display_name": "Operations lead"
+  },
+  "delegation_chain": [
+    {
+      "step": 0,
+      "from_principal": "human:ops-lead",
+      "from_type": "human",
+      "to_principal": "agent-intake-1",
+      "to_type": "agent",
+      "delegation_type": "human-to-agent",
+      "granted_at": "2026-12-26T18:00:00Z",
+      "scopes": [
+        "orders:read",
+        "orders:classify"
+      ]
+    }
+  ],
+  "permissions": {
+    "tools": [
+      {
+        "tool_id": "lookup_order",
+        "scopes": [
+          "orders:read"
+        ],
+        "requires_human_approval": false
+      },
+      {
+        "tool_id": "refund_order",
+        "scopes": [
+          "orders:refund"
+        ],
+        "requires_human_approval": true
+      }
+    ],
+    "spend_caps": [
+      {
+        "currency": "USD",
+        "max_amount_minor": 12.5,
+        "period": "per-action"
+      }
+    ]
+  },
+  "human_authority": {
+    "kill_switch_owner": {
+      "principal_id": "human:ops-lead",
+      "display_name": "Operations lead",
+      "role": "operations lead"
+    },
+    "override_owners": [
+      {
+        "principal_id": "human:ops-lead",
+        "display_name": "Operations lead",
+        "role": "operations lead"
+      },
+      {
+        "principal_id": "human:duty-manager",
+        "display_name": "Duty manager",
+        "role": "duty manager"
+      }
+    ],
+    "containment_actions_preapproved": [
+      "halt",
+      "revoke-credentials",
+      "disable-tool"
+    ]
+  },
+  "hash_algorithm": "sha256",
+  "scope_notice": "A documented authority record for an AI agent, not legal advice or a certification.",
+  "manifest_sha256": "7270545c0bca3466c2e1f33cd6fcbbf1cc6899395f6790bafcbf1f3e39427aa6"
+}

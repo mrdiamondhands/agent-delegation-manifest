@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "adm_chain_0002",
+  "tenant_id": "example-tenant",
+  "issued_at": "2026-12-26T18:00:00Z",
+  "expires_at": "2027-03-26T18:00:00Z",
+  "agent": {
+    "agent_id": "agent-intake-1",
+    "agent_name": "Intake agent",
+    "operator": "Example Operator"
+  },
+  "delegator": {
+    "principal_id": "org:example-buyer",
+    "principal_type": "organization",
+    "display_name": "Example Buyer"
+  },
+  "delegation_chain": [
+    {
+      "step": 0,
+      "from_principal": "org:example-buyer",
+      "from_type": "organization",
+      "to_principal": "vendor:example-platform",
+      "to_type": "vendor",
+      "delegation_type": "organization-to-vendor",
+      "granted_at": "2026-12-26T18:00:00Z",
+      "scopes": [
+        "support:read"
+      ]
+    },
+    {
+      "step": 1,
+      "from_principal": "vendor:example-platform",
+      "from_type": "vendor",
+      "to_principal": "agent-router",
+      "to_type": "agent",
+      "delegation_type": "vendor-to-agent",
+      "granted_at": "2026-12-26T18:01:00Z",
+      "scopes": [
+        "support:read"
+      ]
+    },
+    {
+      "step": 2,
+      "from_principal": "agent-router",
+      "from_type": "agent",
+      "to_principal": "agent-intake-1",
+      "to_type": "agent",
+      "delegation_type": "agent-to-agent",
+      "granted_at": "2026-12-26T18:02:00Z",
+      "scopes": [
+        "support:read"
+      ]
+    }
+  ],
+  "permissions": {
+    "tools": [
+      {
+        "tool_id": "lookup_order",
+        "scopes": [
+          "orders:read"
+        ],
+        "requires_human_approval": false
+      },
+      {
+        "tool_id": "refund_order",
+        "scopes": [
+          "orders:refund"
+        ],
+        "requires_human_approval": true
+      }
+    ],
+    "spend_caps": [
+      {
+        "currency": "USD",
+        "max_amount_minor": 50000,
+        "period": "per-action"
+      }
+    ]
+  },
+  "human_authority": {
+    "kill_switch_owner": {
+      "principal_id": "human:ops-lead",
+      "display_name": "Operations lead",
+      "role": "operations lead"
+    },
+    "override_owners": [
+      {
+        "principal_id": "human:ops-lead",
+        "display_name": "Operations lead",
+        "role": "operations lead"
+      },
+      {
+        "principal_id": "human:duty-manager",
+        "display_name": "Duty manager",
+        "role": "duty manager"
+      }
+    ],
+    "containment_actions_preapproved": [
+      "halt",
+      "revoke-credentials",
+      "disable-tool"
+    ]
+  },
+  "hash_algorithm": "sha256",
+  "scope_notice": "A documented authority record for an AI agent, not legal advice or a certification.",
+  "manifest_sha256": "16aaee5fce64dc7ee27c6d45179e3d2ace0a7c4fce273c606a9eb109cf0d93a6"
+}
