@@ -28,6 +28,15 @@ A documented authority record for an AI agent, not legal advice or a certificati
 - vectors/valid/: 3 files, PASS
 - vectors/invalid/: 11 files, FAIL
 
+## Links
+
+- Repository: https://github.com/mrdiamondhands/agent-delegation-manifest
+- README: https://github.com/mrdiamondhands/agent-delegation-manifest/blob/main/README.md
+- Security: SECURITY.md
+- $495 AI agent audit: https://buy.stripe.com/bJeeVcdgh4YLcVW5LJ3kt3s
+- Company hub: https://hivibesllc.com
+- X: https://x.com/HiVibesLLC
+
 ## Publisher
 
 Hi Vibes LLC. License: MIT.
